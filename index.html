@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonathan Mowat — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#f6f7fc;
+    --bg-panel:#ffffff;
+    --bg-panel-2:#eef0fa;
+    --line:#e1e4f0;
+    --text-primary:#15171f;
+    --text-dim:#666c7d;
+    --tcp:#2f5fe0;    /* primary / web & backend / networking */
+    --http:#0f9d68;   /* cloud & infra */
+    --dns:#7c3aed;    /* ML / AI */
+    --udp:#c2570d;    /* systems / low-level */
+    --data:#0e7490;   /* data engineering / storage */
+    --live:#e11d48;   /* status accent, used sparingly */
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--text-primary);
+    font-family:var(--sans);
+    line-height:1.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:36px 36px;
+    background-attachment:fixed;
+    background-position:-1px -1px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--http); outline-offset:2px; border-radius:2px;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1040px; margin:0 auto;
+    font-family:var(--mono);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.02em; font-size:14px;}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--live); box-shadow:0 0 0 3px color-mix(in srgb, var(--live) 20%, transparent);}
+  .dot.blink{animation:blink 1.6s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+  nav{display:flex; gap:22px; font-size:12.5px;}
+  nav a{text-decoration:none; color:var(--text-dim); transition:color .15s;}
+  nav a:hover{color:var(--text-primary);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); color:var(--text-primary); font-family:var(--mono); padding:6px 10px; border-radius:4px;}
+
+  /* ---------- Floating dock nav ---------- */
+  .dock{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    z-index:60; display:flex; flex-direction:column; gap:14px;
+    background:rgba(255,255,255,0.9); backdrop-filter:blur(6px);
+    border:1px solid var(--line); border-radius:24px;
+    padding:16px 10px;
+    box-shadow:0 8px 24px -8px rgba(20,20,40,0.12);
+  }
+  .dock a{
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    text-decoration:none; color:var(--text-dim); position:relative;
+  }
+  .dock-dot{
+    width:7px; height:7px; border-radius:50%; background:var(--line);
+    transition:background .2s, box-shadow .2s;
+  }
+  .dock-label{
+    font-family:var(--mono); font-size:9.5px; letter-spacing:0.05em;
+    writing-mode:vertical-rl; text-orientation:mixed;
+    transition:color .2s;
+  }
+  .dock a:hover .dock-label{color:var(--text-primary);}
+  .dock a:hover .dock-dot{background:var(--text-dim);}
+  .dock a.active .dock-dot{background:var(--tcp); box-shadow:0 0 0 4px color-mix(in srgb, var(--tcp) 20%, transparent);}
+  .dock a.active .dock-label{color:var(--tcp);}
+
+  @media (max-width:720px){
+    .dock{
+      right:auto; left:50%; top:auto; bottom:16px; transform:translateX(-50%);
+      flex-direction:row; gap:18px; padding:10px 18px; border-radius:20px;
+    }
+    .dock a{flex-direction:row; gap:6px;}
+    .dock-label{writing-mode:horizontal-tb;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 40px;}
+  .herocard{
+    position:relative;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    padding:38px 34px 34px;
+    box-shadow:0 20px 50px -24px rgba(30,40,90,0.16);
+  }
+  .herocard::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:6px;
+    background:linear-gradient(90deg, var(--tcp), var(--dns), var(--data), var(--udp));
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--tcp); margin-bottom:14px;
+  }
+  h1.name{
+    font-family:var(--mono); font-weight:800; font-size:clamp(30px,5vw,46px);
+    margin:0 0 6px; letter-spacing:-0.01em;
+  }
+  .role{font-family:var(--mono); font-size:14px; color:var(--tcp); margin:0 0 18px;}
+  .tagline{font-family:var(--sans); font-size:16px; color:var(--text-primary); max-width:640px; margin:0 0 22px;}
+
+  .contact-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+  .pill{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border:1px solid var(--line); background:var(--bg-panel-2); border-radius:20px; padding:6px 12px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .pill:hover{border-color:var(--tcp); color:var(--tcp); background:color-mix(in srgb, var(--tcp) 8%, var(--bg-panel));}
+
+  /* ---------- Section headers ---------- */
+  section{padding:50px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:22px;}
+  .sec-tag{font-family:var(--mono); font-size:11px; color:var(--text-dim); border:1px solid var(--line); padding:3px 8px; border-radius:4px;}
+  .sec-title{font-family:var(--mono); font-weight:700; font-size:22px; margin:0;}
+  .sec-sub{font-family:var(--sans); font-size:13.5px; color:var(--text-dim); margin:-14px 0 22px;}
+
+  /* ---------- Filter bar ---------- */
+  .filterbar{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px;
+    padding:14px 16px; margin-bottom:20px;
+  }
+  .filter-input-row{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:13px;}
+  .filter-input-row span{color:var(--http);}
+  #filterInput{
+    flex:1; background:transparent; border:none; color:var(--text-primary);
+    font-family:var(--mono); font-size:13px; padding:6px 2px;
+  }
+  #filterInput:focus{outline:none;}
+  .filter-input-row .caret{color:var(--text-dim);}
+  .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .tagbtn{
+    font-family:var(--mono); font-size:11.5px; padding:5px 11px; border-radius:5px;
+    border:1px solid var(--line); background:transparent; color:var(--text-dim);
+    cursor:pointer; transition:all .15s;
+  }
+  .tagbtn[data-tag="networking"]{border-color:color-mix(in srgb, var(--tcp) 45%, var(--line));}
+  .tagbtn[data-tag="cloud"]{border-color:color-mix(in srgb, var(--http) 45%, var(--line));}
+  .tagbtn[data-tag="ml"]{border-color:color-mix(in srgb, var(--dns) 45%, var(--line));}
+  .tagbtn[data-tag="systems"]{border-color:color-mix(in srgb, var(--udp) 45%, var(--line));}
+  .tagbtn[data-tag="data"]{border-color:color-mix(in srgb, var(--data) 45%, var(--line));}
+  .tagbtn.active[data-tag="networking"]{background:color-mix(in srgb, var(--tcp) 15%, transparent); color:var(--tcp);}
+  .tagbtn.active[data-tag="cloud"]{background:color-mix(in srgb, var(--http) 15%, transparent); color:var(--http);}
+  .tagbtn.active[data-tag="ml"]{background:color-mix(in srgb, var(--dns) 15%, transparent); color:var(--dns);}
+  .tagbtn.active[data-tag="systems"]{background:color-mix(in srgb, var(--udp) 18%, transparent); color:var(--udp);}
+  .tagbtn.active[data-tag="data"]{background:color-mix(in srgb, var(--data) 15%, transparent); color:var(--data);}
+  .result-count{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin:2px 4px 14px;}
+
+  /* ---------- Packet table ---------- */
+  .packet-table{border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .prow-head{
+    display:grid; grid-template-columns:36px 84px 1fr 150px 18px;
+    gap:10px; padding:10px 16px; background:var(--bg-panel-2);
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-dim);
+    border-bottom:1px solid var(--line);
+  }
+  .prow{
+    display:grid; grid-template-columns:36px 84px 1fr 150px 18px;
+    gap:10px; padding:13px 16px; align-items:center;
+    border-bottom:1px solid var(--line); background:var(--bg-panel);
+    cursor:pointer; transition:background .15s;
+  }
+  .prow:last-child{border-bottom:none;}
+  .prow:hover{background:var(--bg-panel-2);}
+  .prow.hidden-row{display:none;}
+  .p-no{font-family:var(--mono); color:var(--text-dim); font-size:12px;}
+  .p-time{font-family:var(--mono); color:var(--text-dim); font-size:11.5px;}
+  .p-title{font-size:14px; font-weight:500;}
+  .p-tags{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+  .chip{font-family:var(--mono); font-size:10px; padding:3px 8px; border-radius:4px; white-space:nowrap;}
+  .chip.networking{background:color-mix(in srgb, var(--tcp) 14%, transparent); color:var(--tcp);}
+  .chip.cloud{background:color-mix(in srgb, var(--http) 14%, transparent); color:var(--http);}
+  .chip.ml{background:color-mix(in srgb, var(--dns) 14%, transparent); color:var(--dns);}
+  .chip.systems{background:color-mix(in srgb, var(--udp) 18%, transparent); color:var(--udp);}
+  .chip.data{background:color-mix(in srgb, var(--data) 14%, transparent); color:var(--data);}
+  .chip.llm{background:color-mix(in srgb, var(--dns) 8%, transparent); color:var(--dns); border:1px solid color-mix(in srgb, var(--dns) 30%, transparent);}
+  .chev{color:var(--text-dim); transition:transform .2s; font-size:11px;}
+  .prow[aria-expanded="true"] .chev{transform:rotate(90deg); color:var(--text-primary);}
+
+  .pdetail{
+    display:none; background:var(--bg-panel-2); border-bottom:1px solid var(--line);
+    padding:0 16px 20px 16px;
+  }
+  .pdetail.open{display:block;}
+  .tree{font-family:var(--mono); font-size:12.5px; padding-top:14px;}
+  .tree-line{padding:4px 0 4px 18px; border-left:1px dashed var(--line); margin-left:6px; color:var(--text-dim);}
+  .tree-line b{color:var(--text-primary); font-weight:600;}
+  .desc{font-family:var(--sans); font-size:13.5px; color:var(--text-primary); margin:10px 0 12px 24px; max-width:640px;}
+  .hi-list{margin:0 0 12px 24px; padding:0; list-style:none; max-width:640px;}
+  .hi-list li{font-family:var(--sans); font-size:13px; color:var(--text-dim); padding:4px 0 4px 16px; position:relative;}
+  .hi-list li::before{content:"›"; position:absolute; left:0; color:var(--tcp);}
+  .repo-btn{
+    display:inline-flex; align-items:center; gap:6px; margin-left:24px;
+    font-family:var(--mono); font-size:12px; padding:7px 12px; border-radius:5px;
+    text-decoration:none; border:1px solid var(--http); color:var(--http); transition:all .15s;
+  }
+  .repo-btn:hover{background:color-mix(in srgb, var(--http) 12%, transparent);}
+  .repo-none{
+    display:inline-flex; margin-left:24px; font-family:var(--mono); font-size:12px;
+    padding:7px 12px; border-radius:5px; border:1px solid var(--line); color:var(--text-dim);
+  }
+
+  /* ---------- Syslog (experience / education) ---------- */
+  .log{border-left:2px solid var(--line); padding-left:0;}
+  .log-entry{position:relative; padding:0 0 26px 26px; border-left:2px solid var(--line); margin-left:4px;}
+  .log-entry:last-child{padding-bottom:2px;}
+  .log-entry::before{
+    content:""; position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%;
+    background:var(--bg-deep); border:2px solid var(--tcp);
+  }
+  .log-entry.edu::before{border-color:var(--dns);}
+  .log-meta{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin-bottom:3px;}
+  .log-tag{color:var(--tcp);}
+  .log-entry.edu .log-tag{color:var(--dns);}
+  .log-title{font-weight:600; font-size:15.5px; margin:2px 0 2px;}
+  .log-org{font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:8px;}
+  .log-body{font-size:13.5px; color:var(--text-primary); max-width:660px;}
+  .log-body ul{margin:8px 0 0 0; padding-left:18px; color:var(--text-dim);}
+  .log-body li{margin-bottom:5px;}
+
+  /* ---------- Skills stack ---------- */
+  .stack{display:flex; flex-direction:column; gap:8px;}
+  .layer{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:8px;
+    padding:14px 18px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .layer-label{font-family:var(--mono); font-size:11px; color:var(--text-dim); min-width:170px; letter-spacing:0.03em;}
+  .layer-label small{display:block; font-size:10px; opacity:0.7; margin-top:2px;}
+  .layer .chip{font-size:11.5px; padding:5px 10px;}
+  .layer-1 .layer-label{color:var(--udp);}
+  .layer-2 .layer-label{color:var(--http);}
+  .layer-3 .layer-label{color:var(--tcp);}
+  .layer-4 .layer-label{color:var(--dns);}
+  .layer-5 .layer-label{color:var(--dns);}
+  .layer-6 .layer-label{color:var(--data);}
+
+  .cert-note{margin-top:18px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .cert-note b{color:var(--text-primary);}
+
+  /* ---------- Footer ---------- */
+  footer{padding:50px 0 60px; border-top:1px solid var(--line); margin-top:20px;}
+  .foot-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:flex-end;}
+  .foot-status{font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .foot-status .ok{color:var(--http);}
+
+  @media (max-width:720px){
+    nav{display:none;}
+    .prow-head{grid-template-columns:24px 1fr 18px;}
+    .prow-head .p-time, .prow-head .p-tags{display:none;}
+    .prow{grid-template-columns:24px 1fr 18px;}
+    .p-time{display:none;}
+    .p-tags{grid-column:1/-1; justify-content:flex-start; order:3; margin-top:4px;}
+    .layer-label{min-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot blink"></span>JONATHAN MOWAT</div>
+  </div>
+</div>
+
+<nav class="dock" id="dock" aria-label="Jump to section">
+  <a href="#experience" data-target="experience"><span class="dock-dot"></span><span class="dock-label">EXP</span></a>
+  <a href="#education" data-target="education"><span class="dock-dot"></span><span class="dock-label">EDU</span></a>
+  <a href="#skills" data-target="skills"><span class="dock-dot"></span><span class="dock-label">SKL</span></a>
+  <a href="#projects" data-target="projects"><span class="dock-dot"></span><span class="dock-label">PRJ</span></a>
+  <a href="#contact" data-target="contact"><span class="dock-dot"></span><span class="dock-label">CON</span></a>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="herocard">
+      <div class="eyebrow"><span class="dot blink"></span>Open to software engineering opportunities</div>
+      <h1 class="name">Jonathan Mowat</h1>
+      <p class="role">Computer Science Master's Student — Northeastern University</p>
+      <p class="tagline">I'm a CS Master's student who likes building things end to end — full-stack apps, cloud infrastructure, and AI-powered systems. I'm looking for a software engineering role where I can keep learning, ship real products, and grow as an engineer.</p>
+      <div class="contact-row">
+        <a class="pill" href="mailto:mowat.j@northeastern.edu">✉ mowat.j@northeastern.edu</a>
+        <a class="pill" href="https://github.com/JLmowat" target="_blank" rel="noopener">⌥ github.com/JLmowat</a>
+        <a class="pill" href="https://www.linkedin.com/in/jonathan-mowat-405470200/" target="_blank" rel="noopener">in linkedin.com/in/jonathan-mowat</a>
+        <span class="pill">☎ (510) 693-0289</span>
+        <span class="pill">⌖ Oakland, CA</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-tag">01</span><h2 class="sec-title">Work Experience</h2></div>
+    <div class="log" id="expLog"></div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="sec-tag">02</span><h2 class="sec-title">Education</h2></div>
+    <div class="log" id="eduLog"></div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-tag">03</span><h2 class="sec-title">Skills</h2></div>
+    <p class="sec-sub">Grouped from core languages up through the specialized systems I build with — full-stack, cloud, ML, and data.</p>
+    <div class="stack">
+      <div class="layer layer-1">
+        <div class="layer-label">LANGUAGES & CORE<small>general purpose</small></div>
+        <span class="chip systems">Python</span><span class="chip systems">C / C++</span><span class="chip systems">Java</span>
+        <span class="chip systems">JavaScript</span><span class="chip systems">HTML</span>
+        <span class="chip systems">SQL</span><span class="chip systems">MATLAB</span>
+      </div>
+      <div class="layer layer-2">
+        <div class="layer-label">BACKEND, INFRA & TOOLING<small>frameworks & platforms</small></div>
+        <span class="chip cloud">Flask</span><span class="chip cloud">Django</span><span class="chip cloud">REST APIs</span>
+        <span class="chip cloud">AWS (Lambda, ECS Fargate, CDK, EventBridge, S3, CloudFront)</span>
+        <span class="chip cloud">GCP</span><span class="chip cloud">GitHub Actions CI/CD</span>
+        <span class="chip cloud">Docker</span><span class="chip cloud">pytest</span>
+        <span class="chip cloud">Git / GitHub</span><span class="chip cloud">Wireshark</span><span class="chip cloud">Linux</span>
+      </div>
+      <div class="layer layer-3">
+        <div class="layer-label">NETWORKING & SYSTEMS<small>protocols & concurrency</small></div>
+        <span class="chip networking">TCP/IP</span><span class="chip networking">UDP</span><span class="chip networking">DNS</span>
+        <span class="chip networking">HTTP</span><span class="chip networking">ARP</span><span class="chip networking">BGP</span>
+        <span class="chip networking">OSPF</span><span class="chip networking">Socket Programming</span>
+        <span class="chip networking">P2P Networks</span><span class="chip networking">Multithreading (POSIX pthreads)</span>
+        <span class="chip networking">OS Scheduling</span>
+      </div>
+      <div class="layer layer-4">
+        <div class="layer-label">ML & AI<small>modeling & evaluation</small></div>
+        <span class="chip ml">PyTorch</span><span class="chip ml">TensorFlow</span><span class="chip ml">scikit-learn</span>
+        <span class="chip ml">HuggingFace</span><span class="chip ml">LightGBM</span><span class="chip ml">XGBoost</span>
+        <span class="chip ml">Transformer Architectures</span><span class="chip ml">Fine-Tuning</span>
+        <span class="chip ml">RLHF</span><span class="chip ml">Time-Series Modeling (ARIMAX)</span>
+        <span class="chip ml">Feature Engineering</span><span class="chip ml">Precision/Recall/F1 Tuning</span>
+        <span class="chip ml">Threshold Optimization</span><span class="chip ml">Cross-Validation</span>
+        <span class="chip ml">Confusion Matrix Analysis</span>
+      </div>
+      <div class="layer layer-5">
+        <div class="layer-label">AGENTIC & LLM SYSTEMS<small>language-model applications</small></div>
+        <span class="chip llm">LangChain</span><span class="chip llm">RAG</span><span class="chip llm">ChromaDB</span>
+        <span class="chip llm">Ollama (Llama 3.2)</span><span class="chip llm">Tool Use</span>
+        <span class="chip llm">Agent Orchestration</span><span class="chip llm">Prompt Engineering</span>
+        <span class="chip llm">Multi-Turn Interaction Design</span>
+      </div>
+      <div class="layer layer-6">
+        <div class="layer-label">DATA ENGINEERING & STORAGE<small>pipelines & databases</small></div>
+        <span class="chip data">ETL Pipeline Design</span><span class="chip data">Batch Data Processing</span>
+        <span class="chip data">Data Modeling</span><span class="chip data">Schema Design (views, tables, triggers)</span>
+        <span class="chip data">PostgreSQL</span><span class="chip data">DynamoDB</span>
+        <span class="chip data">ChromaDB (vector)</span><span class="chip data">Data Warehousing Concepts</span>
+        <span class="chip data">Dataset Cleaning</span><span class="chip data">pandas</span><span class="chip data">NumPy</span>
+      </div>
+    </div>
+    <p class="cert-note"><b>Certificate</b> — Data Science and Machine Learning Certificate, Dataquest.io (May 2023)</p>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-tag">04</span><h2 class="sec-title">Projects</h2></div>
+    <p class="sec-sub">Search or filter by category, then click a row to see the details.</p>
+
+    <div class="filterbar">
+      <div class="filter-input-row">
+        <span>search:</span>
+        <input id="filterInput" type="text" placeholder="type to search projects… e.g. &quot;llm&quot;, &quot;aws&quot;, &quot;socket&quot;" autocomplete="off">
+        <span class="caret">↵</span>
+      </div>
+      <div class="tagrow" id="tagRow">
+        <button class="tagbtn" data-tag="networking">networking</button>
+        <button class="tagbtn" data-tag="cloud">cloud / infra</button>
+        <button class="tagbtn" data-tag="ml">ml / ai</button>
+        <button class="tagbtn" data-tag="systems">systems / c</button>
+        <button class="tagbtn" data-tag="data">data / db</button>
+      </div>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+
+    <div class="packet-table">
+      <div class="prow-head">
+        <div>No.</div><div>Time</div><div>Project</div><div style="text-align:right;">Category</div><div></div>
+      </div>
+      <div id="packetBody"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-status"><span class="ok">●</span> Open to opportunities — reachable at the addresses above</div>
+      <div class="foot-status" style="margin-top:6px;">Jonathan Mowat · Oakland, CA · updated 2026</div>
+    </div>
+    <div class="contact-row">
+      <a class="pill" href="mailto:mowat.j@northeastern.edu">✉ email</a>
+      <a class="pill" href="https://github.com/JLmowat" target="_blank" rel="noopener">⌥ github</a>
+      <a class="pill" href="https://www.linkedin.com/in/jonathan-mowat-405470200/" target="_blank" rel="noopener">in linkedin</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const PROJECTS = [
+  {
+    time:"03/26", title:"AWS Cloud-Native E-Commerce Platform", tags:["cloud","systems","data"],
+    desc:"Architected and deployed a cloud-native e-commerce platform on AWS: 8 microservices across 7 CDK stacks handling product catalog, orders, payments, inventory, and shipping.",
+    highlights:[
+      "Event-driven processing via AWS EventBridge, with DynamoDB single-table design as the primary data store",
+      "Exactly-once payment processing using idempotency keys and Saga orchestration with circuit breakers",
+      "Backend-for-Frontend Lambda aggregating 5 services into single API responses; SPA frontend on S3 + CloudFront",
+      "80+ AWS resources deployed via CDK, with GitHub Actions CI/CD using OIDC authentication"
+    ],
+    repo:"https://github.com/yaochongchow/ecommerce-microservice.git"
+  },
+  {
+    time:"09/25 – 12/25", title:"GCP SQL-Based LLM Application — NL-to-SQL Pipeline", tags:["cloud","ml","data"],
+    desc:"Full-stack Django application on Google Cloud Platform that translates natural language queries into executable SQL commands using an LLM.",
+    highlights:[
+      "Fully normalized relational schema with views, tables, triggers, and indexed queries",
+      "NL-to-SQL inference pipeline turning unstructured input into structured database commands",
+      "Version-controlled CI/CD workflow via GitHub"
+    ],
+    repo:"https://github.com/JLmowat/SQL-Based-LLM.git"
+  },
+  {
+    time:"06/25 – 07/25", title:"PDF: Local Llama Chat — Document Analysis Platform", tags:["ml","data"],
+    desc:"Full-stack web app (Flask + JavaScript) integrating a locally hosted Llama 3.2 model with ChromaDB for retrieval-augmented document chat.",
+    highlights:[
+      "Complete RAG pipeline with LangChain for chunking, embedding, and vector search",
+      "Local LLM inference via Ollama — no external API calls",
+      "End-to-end workflow from PDF upload to context-aware chat"
+    ],
+    repo:"https://github.com/JLmowat/local-Llama-llm-pdf-chat.git"
+  },
+  {
+    time:"05/25 – 08/25", title:"Kokoro TTS Flask Web Application", tags:["ml"],
+    desc:"Multi-modal AI system pairing narrative-structure extraction with multi-voice text-to-speech synthesis.",
+    highlights:[
+      "Integrated BookNLP for character identification and dialogue attribution from unstructured text",
+      "PyTorch-based inference on the 82M-parameter Kokoro TTS model for character-specific voices",
+      "Flask interface supporting single- and multi-speaker narration modes"
+    ],
+    repo:"https://github.com/JLmowat/Kokoro-TTS-flask-web-app.git"
+  },
+  {
+    time:"03/25 – 04/25", title:"Zindi Africa: Hydropower Climate Optimization Challenge", tags:["ml","data"],
+    desc:"Predicted next-month generation capacity for off-grid micro-hydropower plants from precipitation-dependent river flow data.",
+    highlights:[
+      "Compared LightGBM, XGBoost, and ARIMAX; best performance from gradient boosting ensembles",
+      "Winning approaches were slated for real deployment on off-grid hydropower plants"
+    ],
+    repo:"https://github.com/JLmowat/CS6140-Final-Project.git"
+  },
+  {
+    time:"present", title:"Network Protocol Analysis — Wireshark Lab", tags:["networking"],
+    desc:"Deep packet analysis across HTTP and DNS layers to investigate real-world network behavior.",
+    highlights:[
+      "Captured and inspected live HTTP/1.1 headers, status codes, and payload structure",
+      "Traced DNS resolution from local cache through TLD and authoritative servers via nslookup",
+      "Correlated DNS queries with subsequent HTTP requests using targeted display filters"
+    ],
+    repo:null
+  },
+  {
+    time:"present", title:"Peer-to-Peer TCP Socket Network Application", tags:["networking","systems"],
+    desc:"Three-machine client-server Tic-Tac-Toe over a manually configured private Ethernet network.",
+    highlights:[
+      "Configured static IPv4 addresses and subnet masks across server and client machines",
+      "Verified connectivity with ping and curl before building game logic on top",
+      "Python TCP sockets supporting multi-turn exchange, typed protocol parsing, and input validation"
+    ],
+    repo:null
+  },
+  {
+    time:"2025", title:"Wisconsin Breast Cancer Classification", tags:["ml"],
+    desc:"Trained and compared supervised classifiers on a 569-sample medical dataset.",
+    highlights:[
+      "k-Nearest Neighbors (k = 3, 7, 11) and SVM (linear, RBF, polynomial kernels)",
+      "RBF-kernel SVM identified as best performer on precision/recall balance",
+      "Assessed overfitting risk via train vs. test comparison across configurations"
+    ],
+    repo:null
+  },
+  {
+    time:"2025", title:"Regression & Cross-Validation — Home Price & Auto MPG", tags:["ml"],
+    desc:"Systematic evaluation of feature predictiveness and model generalization with linear regression.",
+    highlights:[
+      "Simple vs. multiple regression on Seattle home prices, validated with 10-fold CV and LOOCV",
+      "10-iteration K-fold CV across 7 Auto MPG features — weight and displacement most predictive",
+      "Averaged fold coefficients into a final model tested on a held-out 20% split"
+    ],
+    repo:null
+  },
+  {
+    time:"2025", title:"Model Performance Optimization — ML Threshold Tuning", tags:["ml","data"],
+    desc:"Tuned decision thresholds and prediction multipliers on an industry pricing model.",
+    highlights:[
+      "Explored multiplier ranges across six price-level categories to reduce false positives",
+      "Dynamic switching between Model A/B via reliability-score thresholds — F1 improved 0.490 → 0.504",
+      "Combined threshold + multiplier search achieved overall precision above 0.99"
+    ],
+    repo:null
+  },
+  {
+    time:"present", title:"C-Based Scheduler", tags:["systems"],
+    desc:"Operating-system CPU scheduler in C implementing MLFQ, SJF, and Round Robin.",
+    highlights:[
+      "Calculated and compared turnaround/waiting time across strategies",
+      "Modular architecture with an interactive CLI for algorithm selection"
+    ],
+    repo:null
+  },
+  {
+    time:"present", title:"Stairway Concurrency & Multithreading", tags:["systems"],
+    desc:"Multi-threaded C simulation modeling bidirectional traffic on a shared stairway.",
+    highlights:[
+      "POSIX threads with mutexes, condition variables, and semaphores to prevent collisions",
+      "Concurrent access control avoiding deadlock and starvation across shared resources"
+    ],
+    repo:null
+  }
+];
+
+const TAG_LABEL = {networking:"networking", cloud:"cloud", ml:"ml/ai", systems:"systems", data:"data"};
+
+function renderProjects(){
+  const body = document.getElementById('packetBody');
+  body.innerHTML = PROJECTS.map((p,i)=>{
+    const chips = p.tags.map(t=>`<span class="chip ${t}">${TAG_LABEL[t]}</span>`).join('');
+    const tree = p.tags.map(t=>`<div class="tree-line">Category: <b>${TAG_LABEL[t]}</b></div>`).join('');
+    const hi = p.highlights.map(h=>`<li>${h}</li>`).join('');
+    const repoBtn = p.repo
+      ? `<a class="repo-btn" href="${p.repo.replace(/\.git$/,'')}" target="_blank" rel="noopener">⌥ View repository ↗</a>`
+      : `<span class="repo-none">no public repo</span>`;
+    const searchBlob = [p.title, p.desc, ...p.highlights, ...p.tags.map(t=>TAG_LABEL[t])]
+      .join(' ').toLowerCase().replace(/"/g,'&quot;');
+    return `
+      <div class="prow" data-idx="${i}" data-search="${searchBlob}" data-tags="${p.tags.join(' ')}" tabindex="0" role="button" aria-expanded="false">
+        <div class="p-no">${String(i+1).padStart(2,'0')}</div>
+        <div class="p-time">${p.time}</div>
+        <div class="p-title">${p.title}</div>
+        <div class="p-tags">${chips}</div>
+        <div class="chev">▸</div>
+      </div>
+      <div class="pdetail" id="detail-${i}">
+        <div class="tree">
+          <div class="tree-line">Project ${i+1}: ${p.title}</div>
+          ${tree}
+        </div>
+        <p class="desc">${p.desc}</p>
+        <ul class="hi-list">${hi}</ul>
+        ${repoBtn}
+      </div>
+    `;
+  }).join('');
+
+  body.querySelectorAll('.prow').forEach(row=>{
+    const toggle = ()=>{
+      const idx = row.dataset.idx;
+      const detail = document.getElementById('detail-'+idx);
+      const isOpen = detail.classList.contains('open');
+      detail.classList.toggle('open', !isOpen);
+      row.setAttribute('aria-expanded', String(!isOpen));
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', e=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+function applyFilter(){
+  const q = document.getElementById('filterInput').value.trim().toLowerCase();
+  const queryTerms = q.split(/\s+/).filter(Boolean);
+  const activeTags = Array.from(document.querySelectorAll('.tagbtn.active')).map(b=>b.dataset.tag);
+  let shown = 0;
+  document.querySelectorAll('.prow').forEach(row=>{
+    const searchBlob = row.dataset.search;
+    const tags = row.dataset.tags.split(' ');
+    // text filter: every typed word must appear somewhere in the project's title, description, highlights, or tags
+    const matchesText = queryTerms.length === 0 || queryTerms.every(term => searchBlob.includes(term));
+    // tag filter: a project matches if it carries ANY of the selected tags (OR), since most projects span multiple categories
+    const matchesTags = activeTags.length === 0 || tags.some(t => activeTags.includes(t));
+    const idx = row.dataset.idx;
+    const detail = document.getElementById('detail-'+idx);
+    if(matchesText && matchesTags){
+      row.classList.remove('hidden-row'); detail.style.display='';
+      shown++;
+    } else {
+      row.classList.add('hidden-row');
+      detail.classList.remove('open'); detail.style.display='none';
+      row.setAttribute('aria-expanded','false');
+    }
+  });
+  document.getElementById('resultCount').textContent =
+    shown + ' of ' + PROJECTS.length + ' projects displayed' + (q ? ` — search: "${q}"` : '') +
+    (activeTags.length ? ' — tags: ' + activeTags.map(t=>TAG_LABEL[t]).join(', ') : '');
+}
+
+document.getElementById('filterInput').addEventListener('input', applyFilter);
+document.querySelectorAll('.tagbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ btn.classList.toggle('active'); applyFilter(); });
+});
+
+renderProjects();
+applyFilter();
+
+// ---------------- Experience / Education logs ----------------
+const EXPERIENCE = [
+  {tag:"WORK", org:"Handshake AI — MOVE Fellowship (Remote)", title:"AI Trainer", time:"Oct 2025 – Present",
+   items:["Assessed AI-generated image edits against multi-dimensional quality rubrics (instruction following, consistency, visual quality, naturalness)",
+          "Identified rendering flaws and photometric inconsistencies to support RLHF model optimization"]},
+  {tag:"WORK", org:"Independent Consultant — Oakland, CA", title:"Independent Consultant", time:"Jan 2023 – Jan 2025",
+   items:["Part-time, service-oriented practice delivering tailored technical solutions to local clients",
+          "Built an HTML/CSS member directory site and a Chrome extension for a therapist's practice to track patient progress"]},
+  {tag:"WORK", org:"MPI Homes — Oakland, CA", title:"Data Analyst", time:"May 2024 – Sep 2024",
+   items:["Developed a justice-oriented criteria lottery system for 7,000+ low-income housing applicants",
+          "Cleaned and processed large datasets, removing duplicates and calculating preference scores",
+          "Collaborated with the Oakland Housing Authority to meet city housing standards"]},
+  {tag:"WORK", org:"UC Irvine Earth System Science Dept. — Remote & Irvine, CA", title:"Junior Specialist", time:"Dec 2020 – Sep 2021",
+   items:["Built a MATLAB-based model of ocean fluid dynamics to predict eddy formation in the Southern Ocean",
+          "Worked independently on data analysis and model/graph interpretation issues",
+          "Presented weekly reports guiding further team research"]}
+];
+
+const EDUCATION = [
+  {tag:"EDU", org:"Northeastern University", title:"M.S. Computer Science", time:"Aug 2026", extra:"GPA 3.9",
+   items:["Coursework: Machine Learning, Computer Networking, Computer Systems, Cloud Computing, Database Management Systems, Data Structures & Algorithms, Object-Oriented Programming"]},
+  {tag:"EDU", org:"University of California, Irvine", title:"B.S. Earth System Science", time:"Jun 2021", extra:"", items:[]}
+];
+
+function renderLog(list, elId, cls){
+  document.getElementById(elId).innerHTML = list.map(e=>`
+    <div class="log-entry ${cls}">
+      <div class="log-meta">[<span class="log-tag">${e.tag}</span>] ${e.time}${e.extra?` · ${e.extra}`:''}</div>
+      <div class="log-title">${e.title}</div>
+      <div class="log-org">${e.org}</div>
+      ${e.items.length ? `<div class="log-body"><ul>${e.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>` : ''}
+    </div>
+  `).join('');
+}
+renderLog(EXPERIENCE, 'expLog', '');
+renderLog(EDUCATION, 'eduLog', 'edu');
+
+// ---------------- Floating dock scroll-spy ----------------
+const dockLinks = Array.from(document.querySelectorAll('.dock a'));
+const spySections = ['experience','education','skills','projects','contact']
+  .map(id => document.getElementById(id))
+  .filter(Boolean);
+
+function setActive(id){
+  dockLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+}
+
+if('IntersectionObserver' in window){
+  const observer = new IntersectionObserver((entries)=>{
+    let best = null;
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        if(!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+      }
+    });
+    if(best) setActive(best.target.id);
+  }, {rootMargin:'-40% 0px -50% 0px', threshold:[0,0.1,0.25,0.5,0.75,1]});
+  spySections.forEach(sec => observer.observe(sec));
+} else {
+  setActive('experience');
+}
+</script>
+
+</body>
+</html>
